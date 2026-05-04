@@ -1,0 +1,66 @@
+name: supply-chain-360
+version: v1alpha
+type: lens
+tags:
+  - Tier.Generated
+  - SemanticModelAgent
+description: |
+  supply-chain-360
+  
+  This lens integrates data from various tables related to supply chain management, including inventory, orders, shipments, and warehouse performance, to provide a comprehensive view of the supply chain.
+  
+  **Join graph (approved tables):**
+  - `icebase.supply_chain.shipments`.`order_id` → `icebase.supply_chain.order_items`.`order_id` (many_to_one). Join shipments to order items to track which items are included in each shipment.
+  - `icebase.supply_chain.order_items`.`sku_id` → `icebase.supply_chain.inventory`.`sku_id` (many_to_one). Link order items to inventory to check stock levels for each SKU.
+  - `icebase.supply_chain.warehouses`.`warehouse_id` → `icebase.supply_chain.inventory`.`warehouse_id` (one_to_many). Connect warehouses to inventory to analyze stock levels by warehouse.
+  - `icebase.supply_chain.warehouses`.`warehouse_id` → `icebase.supply_chain.warehouses_ranking`.`warehouse_id` (one_to_one). Join warehouses to their ranking to assess performance metrics.
+  - `icebase.supply_chain.orders`.`zip_code` → `icebase.supply_chain.geolocation`.`zip_code` (one_to_one). Link orders to geolocation data to analyze delivery locations.
+workspace: public
+lens:
+  compute: runnable-default
+  secrets: []
+  source:
+    type: minerva
+    name: minervac
+    catalog: icebase
+  repo:
+    url: https://github.com/sunnysnowflake02-cell/supply-chain-360
+    lensBaseDir: model
+    syncFlags: []
+  api:
+    logLevel: info
+    resources:
+      requests:
+        cpu: 250m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+  router:
+    logLevel: info
+    resources:
+      requests:
+        cpu: 250m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+  worker:
+    logLevel: info
+    resources:
+      requests:
+        cpu: 250m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+  metric:
+    logLevel: info
+    replicas: 1
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 200m
+        memory: 512Mi

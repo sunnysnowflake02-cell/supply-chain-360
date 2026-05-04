@@ -1,0 +1,28 @@
+# Generated — align stack/version with your DataOS environment before apply.
+version: v1
+name: wf-supply-chain-360-cadp-scanner
+type: workflow
+description: |
+  Scanner workflow for consumer-aligned CADP `supply-chain-360-cadp` (semantic lens + Iceberg sources).
+tags:
+  - Tier.Gold
+  - SemanticModelAgent
+workspace: public
+workflow:
+  dag:
+    - name: supply-chain-360-cadp-scanner
+      description: Scanner for supply-chain-360-cadp (Metis data product metadata).
+      title: Supply Chain 360 Cadp CADP scanner
+      spec:
+        stack: scanner:2.0
+        compute: runnable-default
+        runAsUser: metis
+        stackSpec:
+          type: data-product
+          sourceConfig:
+            config:
+              type: DataProductMetadata
+              markDeletedDataProducts: true
+              dataProductFilterPattern:
+                includes:
+                  - supply-chain-360-cadp

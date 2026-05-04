@@ -1,0 +1,65 @@
+tables:
+  - name: geolocation
+    title: Geolocation Data
+    sql: {{ load_sql('geolocation') }}
+    description: |
+      Contains geolocation data for warehouses and customer addresses.
+    public: true
+
+    dimensions:
+      - name: zip_code
+        description: |
+          Zip code for geolocation.
+        type: number
+        column: zip_code
+        primary_key: true
+        public: true
+        meta:
+          secure:
+            func: redact
+            user_groups:
+              includes:
+                - masking_redacted
+          policy:
+            name: pii_masking_default
+            classification: pii
+            source: llm
+      - name: latitude
+        description: |
+          Latitude for geolocation.
+        type: number
+        column: latitude
+        public: true
+        meta:
+          secure:
+            func: redact
+            user_groups:
+              includes:
+                - masking_redacted
+          policy:
+            name: pii_masking_default
+            classification: pii
+            source: llm
+      - name: longitude
+        description: |
+          Longitude for geolocation.
+        type: number
+        column: longitude
+        public: true
+        meta:
+          secure:
+            func: redact
+            user_groups:
+              includes:
+                - masking_redacted
+          policy:
+            name: pii_masking_default
+            classification: pii
+            source: llm
+
+    measures:
+      - name: row_count
+        description: |
+          Distinct rows at natural grain (count distinct on primary key column).
+        type: count_distinct
+        sql: "{TABLE.zip_code}"

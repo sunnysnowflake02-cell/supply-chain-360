@@ -1,0 +1,81 @@
+tables:
+  - name: warehouses
+    title: Warehouses Data
+    sql: {{ load_sql('warehouses') }}
+    description: |
+      Information about warehouses and their performance metrics.
+    public: true
+
+    dimensions:
+      - name: warehouse_id
+        description: |
+          Unique identifier for the warehouse.
+        type: string
+        column: warehouse_id
+        primary_key: true
+        public: true
+      - name: district
+        description: |
+          District where the warehouse is located.
+        type: string
+        column: district
+        public: true
+      - name: zip_code
+        description: |
+          Zip code for the warehouse location.
+        type: number
+        column: zip_code
+        public: true
+        meta:
+          secure:
+            func: redact
+            user_groups:
+              includes:
+                - masking_redacted
+          policy:
+            name: pii_masking_default
+            classification: pii
+            source: llm
+      - name: wh_orders_lw
+        description: |
+          Last week orders for the warehouse.
+        type: number
+        column: wh_orders_lw
+        public: true
+      - name: wh_orders_lq
+        description: |
+          Last quarter orders for the warehouse.
+        type: number
+        column: wh_orders_lq
+        public: true
+      - name: wh_orders_ly
+        description: |
+          Last year orders for the warehouse.
+        type: number
+        column: wh_orders_ly
+        public: true
+      - name: wh_orders_avg_daily
+        description: |
+          Average daily orders for the warehouse.
+        type: number
+        column: wh_orders_avg_daily
+        public: true
+      - name: wh_orders_l24
+        description: |
+          Last 24 hours orders for the warehouse.
+        type: number
+        column: wh_orders_l24
+        public: true
+      - name: updated_on
+        description: |
+          Date when the warehouse information was last updated.
+        type: string
+        column: updated_on
+        public: true
+
+    measures:
+      - name: row_count
+        description: |
+          Distinct rows at natural grain (count distinct on primary key column).
+        type: count_distinct
+        sql: "{TABLE.warehouse_id}"
